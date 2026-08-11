@@ -1,0 +1,324 @@
+/* ---------------- CONFIGURACIÓN GENERAL ---------------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(to bottom,#1cbdbd 0%,#11e48c 100%);
+}
+
+
+
+/* ---------------- TÍTULO ---------------- */
+
+h1{
+    color:#eeff00;
+    font-size:45px;
+    text-shadow:2px 2px 8px white;
+}
+
+/* ---------------- MENSAJE ---------------- */
+
+#mensaje{
+    color:#444;
+    font-size:22px;
+}
+
+/* ---------------- BOTONES ---------------- */
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:#FFD93D;
+    color:#5C3A00;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#FFC107;
+}
+
+/* ---------------- GIRASOL ---------------- */
+
+.girasol{
+    position:relative;
+    width:170px;
+    height:170px;
+    animation:mecer 3s ease-in-out infinite;
+}
+
+/* PÉTALOS */
+
+.petalos{
+    position:absolute;
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    background:
+    repeating-conic-gradient(
+    #FFD93D 0deg 12deg,
+    transparent 12deg 24deg);
+}
+
+/* CENTRO */
+
+.centro{
+    position:absolute;
+    width:75px;
+    height:75px;
+    background:#6B3E26;
+    border-radius:50%;
+    top:47px;
+    left:47px;
+    z-index:2;
+}
+
+/* TALLO */
+
+.tallo{
+    position:absolute;
+    width:12px;
+    height:170px;
+    background:#2E8B57;
+    left:79px;
+    top:130px;
+    border-radius:10px;
+}
+
+/* HOJAS */
+
+.hoja{
+    position:absolute;
+    width:45px;
+    height:25px;
+    background:#3CB371;
+    border-radius:50%;
+}
+
+.hoja1{
+    top:220px;
+    left:40px;
+    transform:rotate(-35deg);
+}
+
+.hoja2{
+    top:250px;
+    left:85px;
+    transform:rotate(35deg);
+}
+
+/* ---------------- ANIMACIÓN ---------------- */
+
+@keyframes mecer{
+
+    0%{
+        transform:rotate(-3deg);
+    }
+
+    50%{
+        transform:rotate(3deg);
+    }
+
+    100%{
+        transform:rotate(-3deg);
+    }
+
+}
+
+/* ---------------- SOBRE ---------------- */
+
+.sobre{
+
+    position:relative;
+
+    width:300px;
+    height:180px;
+
+    background:#E7C9A9;
+
+    border-radius:10px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+
+    overflow:hidden;
+}
+
+/* TAPA */
+
+.tapa{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:#D9B38C;
+
+    clip-path:polygon(0 0,100% 0,50% 55%);
+
+    transform-origin:top;
+
+    transition:.8s;
+
+    z-index:3;
+}
+
+/* CARTA */
+
+.carta{
+
+    position:absolute;
+
+    left:20px;
+    bottom:-170px;
+
+    width:260px;
+
+    background:white;
+
+    border-radius:10px;
+
+    padding:18px;
+
+    text-align:center;
+
+    box-shadow:0 5px 12px rgba(0,0,0,.25);
+
+    transition:1s;
+}
+
+.carta h2{
+
+    color:#B8860B;
+
+    margin-bottom:10px;
+
+}
+
+.carta p{
+
+    color:#444;
+
+}
+
+/* ---------------- GIRASOLES FLOTANTES ---------------- */
+
+#flores{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+}
+
+/* ============================= */
+/* GIRASOLES FLOTANTES           */
+/* ============================= */
+
+.flor-flotante{
+
+    position:absolute;
+
+    bottom:-60px;
+
+    animation:subirFlor 7s linear forwards;
+
+    user-select:none;
+
+    pointer-events:none;
+
+}
+
+@keyframes subirFlor{
+
+    0%{
+
+        transform:translateY(0) rotate(0deg);
+
+        opacity:0;
+
+    }
+
+    10%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:translateY(-120vh) rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ===========================
+        VIDEOS TIKTOK
+=========================== */
+
+.videoIzquierda,
+.videoDerecha{
+
+    position:fixed;
+
+    width:170px;
+    height:300px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    box-shadow:0 0 20px rgba(0,0,0,.25);
+
+    z-index:1;
+
+}
+
+/* Izquierda */
+
+.videoIzquierda{
+
+    left:25px;
+
+    bottom:25px;
+
+}
+
+/* Derecha */
+
+.videoDerecha{
+
+    right:25px;
+
+    bottom:25px;
+
+}
